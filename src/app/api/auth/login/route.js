@@ -8,7 +8,7 @@ export async function POST(request) {
     const { email, password } = await request.json();
 
     const [rows] = await pool.query(
-      'SELECT * FROM users WHERE email = ?', [email]
+      'SELECT * FROM dummy_users WHERE email = ?', [email]
     );
 
     if (rows.length === 0) {

@@ -56,7 +56,7 @@ export async function POST(request) {
     const username = `${first_name} ${last_name}`.trim();
 
     const [result] = await pool.query(
-      'INSERT INTO users (first_name, last_name, username, email, contact_number, password) VALUES (?, ?, ?, ?, ?, ?)',
+      'INSERT INTO dummy_users (first_name, last_name, username, email, contact_number, password) VALUES (?, ?, ?, ?, ?, ?)',
       [first_name, last_name, username, email, contact_number, hashedPassword]
     );
 
