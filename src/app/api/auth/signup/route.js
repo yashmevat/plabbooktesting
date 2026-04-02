@@ -41,7 +41,7 @@ export async function POST(request) {
     }
 
     const [existing] = await pool.query(
-      'SELECT id FROM users WHERE email = ?',
+      'SELECT id FROM dummy_users WHERE email = ?',
       [email]
     );
 
