@@ -20,10 +20,14 @@ export default function TestBookPage() {
     }
 
     const response = await fetch(
-      `https://smartnotes.plabcoach.com/api/auth/sso?token=${encodeURIComponent(token)}`,
+      'https://smartnotes.plabcoach.com/api/auth/sso',
       {
-        method: 'GET',
-        headers: { Accept: 'application/json' },
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          Accept: 'application/json' 
+        },
+        body: JSON.stringify({ token }),
         credentials: 'include',
       }
     );
